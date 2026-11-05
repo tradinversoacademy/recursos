@@ -70,6 +70,16 @@ window.TRADINVERSO_RESOURCES = [
     featured: true
   },
   {
+    slug: "alinear-temporalidades",
+    title: "Alinea tus temporalidades",
+    description: "La alta te da la dirección y la baja la entrada: 4h con 15m, 1h con 5m, 15m con 5m y 5m con 1m, siempre alineadas.",
+    symbol: "TF",
+    type: "Guía + modelo",
+    category: "operativas",
+    search: "temporalidad temporalidades alinear alineadas multitemporal timeframe 4 horas 1 hora 15 minutos 5 minutos 1 minuto direccion entrada barrido liquidez confirmacion rechazo cierre stop objetivo",
+    cta: "Abrir recurso"
+  },
+  {
     slug: "volume-profile",
     title: "Volume Profile: montañas y valles",
     description: "Dónde se frena el precio, dónde corre y cómo usamos el SVP en Nasdaq con el POC, el VAH y el VAL.",

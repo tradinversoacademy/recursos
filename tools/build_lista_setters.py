@@ -26,6 +26,7 @@ CABECERA = ["Recurso", "Qué dolor aborda", "Qué solución da", "Formato", "Enl
 
 # Qué recibe el lead al registrarse. Comprobado contra el formulario de cada página.
 FORMATOS = {
+    "alinear-temporalidades": "Guía PDF",
     "volume-profile": "Guía PDF",
     "vela-diaria-anterior": "Guía PDF",
     "orb-temporalidades": "Vídeo + guía PDF",
@@ -75,6 +76,10 @@ ENLACES_CLAVE = [
 
 # slug: (dolor del lead, lo que se lleva)
 TEXTOS = {
+    "alinear-temporalidades": (
+        "Cambia de gráfico sin parar y se lía, o entra en contra de lo que dice la temporalidad grande; no sabe qué temporalidad usar para la dirección y cuál para la entrada.",
+        "Le enseña a alinear temporalidades: la alta da la dirección y la zona de liquidez, la baja da la entrada. Cuatro parejas (4h-15m, 1h-5m, 15m-5m, 5m-1m), el ejemplo de barrido en 1 hora y entrada en 5 minutos, y checklist. Guía en PDF.",
+    ),
     "volume-profile": (
         "Mira la acción del precio y entra en largo o en corto justo donde el mercado se frena y se queda atrapado; no sabe dónde reacciona el precio ni hasta dónde puede correr.",
         "Le explica el Volume Profile como montañas (el precio se frena) y valles (el precio corre), el POC, el VAH y el VAL, y cómo usamos el SVP diario en Nasdaq en 15 minutos con su configuración exacta. Guía en PDF con checklist.",
