@@ -1,7 +1,7 @@
 """Genera las social cards (Open Graph, 1200x630) de todos los recursos.
 
-Diseño de marca: fondo navy oscuro, acento azul, logo en caja blanca,
-título y subtítulo del recurso. Estas cards son lo que se ve al compartir
+Marca de diciembre de 2026: fondo negro, acento oro (#FFC83A), logo nuevo,
+titular en Anton (mayúsculas) y texto en Inter. Estas cards son lo que se ve al compartir
 un enlace por DM, WhatsApp o redes.
 """
 
@@ -12,17 +12,27 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "img" / "social"
-LOGO = ROOT / "assets" / "img" / "tradinverso-social-logo.png"
+LOGO = ROOT / "assets" / "img" / "marca" / "logo_2lineas_negro.png"
+FONTS = ROOT / "tools" / "fonts"
 
 W, H = 1200, 630
-DARK = (3, 23, 59)
-NAVY = (6, 36, 92)
-BLUE = (45, 137, 255)
-SKY = (93, 178, 255)
-ICE = (207, 228, 255)
+NEGRO = (0, 0, 0)
+GRIS = (20, 20, 20)
+ORO = (255, 200, 58)
+TEXTO_2 = (189, 189, 189)
 
-FONT_BOLD = "C:/Windows/Fonts/segoeuib.ttf"
-FONT_REGULAR = "C:/Windows/Fonts/segoeui.ttf"
+FONT_TITULO = str(FONTS / "Anton-Regular.ttf")
+FONT_TEXTO = str(FONTS / "Inter-Variable.ttf")
+
+
+def inter(size, weight):
+    font = ImageFont.truetype(FONT_TEXTO, size)
+    try:
+        font.set_variation_by_axes([min(32, max(14, size)), weight])
+    except Exception:
+        pass
+    return font
+
 
 CARDS = {
     "biblioteca": ("Biblioteca de recursos", "Trading, mentalidad, DATA e IA"),
@@ -56,24 +66,9 @@ CARDS = {
 
 
 def load_logo():
-    logo = Image.open(LOGO).convert("RGB")
-    white = Image.new("RGB", logo.size, "#ffffff")
-    box = ImageChops.difference(logo, white).getbbox()
-    if box:
-        logo = logo.crop(box)
-    return logo
-
-
-def fit_title(draw, text, max_width, start=88, minimum=54):
-    size = start
-    while size > minimum:
-        font = ImageFont.truetype(FONT_BOLD, size)
-        lines = wrap_text(draw, text, font, max_width)
-        if len(lines) <= 2:
-            return font, lines
-        size -= 4
-    font = ImageFont.truetype(FONT_BOLD, minimum)
-    return font, wrap_text(draw, text, font, max_width)[:2]
+    logo = Image.open(LOGO).convert("RGBA")
+    box = logo.getbbox()
+    return logo.crop(box) if box else logo
 
 
 def wrap_text(draw, text, font, max_width):
@@ -92,53 +87,60 @@ def wrap_text(draw, text, font, max_width):
     return lines
 
 
+def fit_title(draw, text, max_width, start=104, minimum=64):
+    size = start
+    while size > minimum:
+        font = ImageFont.truetype(FONT_TITULO, size)
+        lines = wrap_text(draw, text, font, max_width)
+        if len(lines) <= 2:
+            return font, lines
+        size -= 4
+    font = ImageFont.truetype(FONT_TITULO, minimum)
+    return font, wrap_text(draw, text, font, max_width)[:2]
+
+
 def build_card(slug, title, subtitle):
-    image = Image.new("RGB", (W, H), DARK)
-
-    # Resplandor azul suave en la esquina inferior derecha
-    glow = Image.new("RGB", (W, H), DARK)
-    glow_draw = ImageDraw.Draw(glow)
-    glow_draw.ellipse((W - 480, H - 380, W + 260, H + 320), fill=NAVY)
-    glow = glow.filter(ImageFilter.GaussianBlur(120))
-    image = ImageChops.lighter(image, glow)
-
+    image = Image.new("RGB", (W, H), NEGRO)
     draw = ImageDraw.Draw(image)
 
-    # Barra de acento superior
-    draw.rectangle((0, 0, W, 16), fill=BLUE)
+    # Isotipo muy tenue a la derecha, como en el resto de piezas de la marca.
+    iso = Image.open(LOGO.parent / "isotipo_oro.png").convert("RGBA")
+    iso = iso.crop(iso.getbbox())
+    iso.thumbnail((360, 290), Image.Resampling.LANCZOS)
+    alpha = iso.getchannel("A").point(lambda a: int(a * 0.08))
+    iso.putalpha(alpha)
+    image.paste(iso, (W - iso.width - 40, 40), iso)
 
-    # Logo en caja blanca redondeada
+    # Logo nuevo, sin caja.
     logo = load_logo()
-    logo.thumbnail((150, 96), Image.Resampling.LANCZOS)
-    box_w, box_h = logo.width + 44, logo.height + 36
-    draw.rounded_rectangle((72, 64, 72 + box_w, 64 + box_h), radius=14, fill=(255, 255, 255))
-    image.paste(logo, (72 + 22, 64 + 18))
+    logo.thumbnail((220, 82), Image.Resampling.LANCZOS)
+    image.paste(logo, (72, 60), logo)
 
-    # Kicker
-    kicker_font = ImageFont.truetype(FONT_BOLD, 27)
-    draw.text((76, 250), "RECURSO GRATUITO · TRADINVERSO", font=kicker_font, fill=SKY)
+    kicker = inter(26, 800)
+    draw.text((74, 214), "RECURSO GRATUITO", font=kicker, fill=ORO)
 
-    # Título (máximo dos líneas)
-    title_font, title_lines = fit_title(draw, title, W - 152)
-    y = 300
+    title_font, title_lines = fit_title(draw, title.upper(), W - 152)
+    y = 254
     for line in title_lines:
         draw.text((72, y), line, font=title_font, fill=(255, 255, 255))
-        y += int(title_font.size * 1.16)
+        y += int(title_font.size * 1.08)
 
-    # Subtítulo
-    subtitle_font = ImageFont.truetype(FONT_REGULAR, 36)
+    subtitle_font = inter(34, 500)
     for line in wrap_text(draw, subtitle, subtitle_font, W - 152)[:2]:
-        draw.text((74, y + 10), line, font=subtitle_font, fill=ICE)
-        y += 48
+        draw.text((74, y + 14), line, font=subtitle_font, fill=TEXTO_2)
+        y += 46
 
-    # Pie
-    footer_font = ImageFont.truetype(FONT_REGULAR, 26)
-    draw.text((76, H - 74), "davidrosell.fx", font=footer_font, fill=(140, 165, 205))
-    chip_font = ImageFont.truetype(FONT_BOLD, 26)
+    # Pie: dominio y botón oro con texto negro.
+    footer = inter(26, 500)
+    draw.text((76, H - 78), "recursos.tradinverso.com", font=footer, fill=TEXTO_2)
+    chip_font = inter(26, 800)
     chip_text = "Biblioteca de recursos →"
     chip_w = draw.textlength(chip_text, font=chip_font)
-    draw.rounded_rectangle((W - chip_w - 132, H - 92, W - 72, H - 44), radius=24, fill=BLUE)
-    draw.text((W - chip_w - 102, H - 84), chip_text, font=chip_font, fill=(255, 255, 255))
+    draw.rounded_rectangle((W - chip_w - 132, H - 96, W - 72, H - 44), radius=26, fill=ORO)
+    draw.text((W - chip_w - 102, H - 87), chip_text, font=chip_font, fill=NEGRO)
+
+    # Línea oro abajo.
+    draw.rectangle((0, H - 10, W, H), fill=ORO)
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
     image.save(OUTPUT / f"{slug}.png", optimize=True)
