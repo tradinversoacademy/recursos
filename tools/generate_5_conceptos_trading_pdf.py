@@ -8,18 +8,18 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "guia-5-conceptos-esenciales-trading.pdf"
-LOGO = ROOT / "assets" / "img" / "tradinverso-logo.png"
+from marca_pdf import GOLD, LOGO_CLARO as LOGO, LOGO_OSCURO, TITULAR
 W, H = A4
 
-NAVY = HexColor("#06245C")
-DARK = HexColor("#03173B")
-BLUE = HexColor("#2D89FF")
-SKY = HexColor("#5DB2FF")
-ICE = HexColor("#EAF4FF")
-INK = HexColor("#06152E")
-MUTED = HexColor("#566578")
-LINE = HexColor("#D9E6FB")
-PAPER = HexColor("#F7FAFF")
+NAVY = HexColor("#141414")
+DARK = HexColor("#000000")
+BLUE = HexColor("#000000")
+SKY = HexColor("#FFC83A")
+ICE = HexColor("#FFF3D1")
+INK = HexColor("#111111")
+MUTED = HexColor("#5C5C5C")
+LINE = HexColor("#E4E4E4")
+PAPER = HexColor("#F7F7F7")
 GREEN = HexColor("#1B9C68")
 RED = HexColor("#D95362")
 
@@ -54,14 +54,12 @@ def page_base(c, label, page):
     c.setFillColor(white)
     c.rect(0, 0, W, H, fill=1, stroke=0)
     c.saveState()
-    c.drawImage(str(LOGO), 38, H - 76, width=46, height=46, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO), 38, H - 76, width=104, height=39, preserveAspectRatio=True, mask="auto")
     c.restoreState()
     c.setFillColor(NAVY)
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(96, H - 49, "TRADINVERSO")
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 7.5)
-    c.drawString(96, H - 63, "TRADING CON DATA E IA")
     c.setFillColor(BLUE)
     c.setFont("Helvetica-Bold", 8)
     c.drawRightString(W - 38, H - 52, label.upper())
@@ -78,8 +76,10 @@ def page_title(c, kicker, title, subtitle):
     c.setFont("Helvetica-Bold", 8.5)
     c.drawString(38, H - 126, kicker.upper())
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 23)
-    c.drawString(38, H - 160, title)
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 162, title.upper())
+    c.setFillColor(GOLD)
+    c.rect(38, H - 172, 46, 4, fill=1, stroke=0)
     paragraph(c, subtitle, 38, H - 186, W - 76, size=10, leading=14)
 
 
@@ -104,7 +104,7 @@ def chart_frame(c, x, y, width, height, label):
     c.drawString(x + 16, y + height - 24, label.upper())
     for index in range(1, 4):
         grid_y = y + 20 + index * ((height - 56) / 4)
-        c.setStrokeColor(HexColor("#E7EFFB"))
+        c.setStrokeColor(HexColor("#EFEFEF"))
         c.setLineWidth(0.6)
         c.line(x + 16, grid_y, x + width - 16, grid_y)
 
@@ -147,18 +147,16 @@ def build():
     # Cover
     c.setFillColor(DARK)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(BLUE)
+    c.setFillColor(GOLD)
     c.rect(0, H - 18, W, 18, fill=1, stroke=0)
-    c.setFillColor(white)
-    c.roundRect(40, H - 118, 82, 82, 6, fill=1, stroke=0)
     c.saveState()
-    c.drawImage(str(LOGO), 49, H - 109, width=64, height=64, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO_OSCURO), 40, H - 112, width=172, height=64, preserveAspectRatio=True, mask="auto")
     c.restoreState()
     c.setFillColor(SKY)
     c.setFont("Helvetica-Bold", 10)
     c.drawString(40, H - 170, "GUÍA ESENCIAL DE LECTURA DEL PRECIO")
     c.setFillColor(white)
-    c.setFont("Helvetica-Bold", 30)
+    c.setFont(TITULAR, 38)
     c.drawString(40, H - 218, "LOS 5 CONCEPTOS")
     c.drawString(40, H - 257, "ESENCIALES DEL TRADING")
     paragraph(
@@ -175,8 +173,8 @@ def build():
     box_w = (W - 112) / 5
     for index, label in enumerate(labels):
         x = 40 + index * (box_w + 8)
-        c.setFillColor(BLUE if index in (1, 4) else NAVY)
-        c.setStrokeColor(BLUE)
+        c.setFillColor(HexColor("#262626") if index in (1, 4) else NAVY)
+        c.setStrokeColor(GOLD)
         c.roundRect(x, H - 450, box_w, 68, 5, fill=1, stroke=1)
         c.setFillColor(white)
         c.setFont("Helvetica-Bold", 8.5)
@@ -244,7 +242,7 @@ def build():
     candle(c, 150, base, base + 85, base + 20, base + 62, 28)
     candle(c, 270, base + 48, base + 190, base + 58, base + 168, 34)
     candle(c, 390, base + 112, base + 208, base + 128, base + 180, 28)
-    c.setFillColor(Color(0.18, 0.54, 1, 0.18))
+    c.setFillColor(Color(1, 200 / 255, 58 / 255, 0.18))
     c.rect(164, base + 85, 212, 27, fill=1, stroke=0)
     c.setStrokeColor(BLUE)
     c.setDash(4, 3)
@@ -270,7 +268,7 @@ def build():
     )
     chart_frame(c, 38, H - 520, W - 76, 275, "Ejemplo visual - inversión de un FVG")
     base = H - 475
-    c.setFillColor(Color(0.18, 0.54, 1, 0.16))
+    c.setFillColor(Color(1, 200 / 255, 58 / 255, 0.16))
     c.rect(105, base + 94, 360, 30, fill=1, stroke=0)
     c.setStrokeColor(BLUE)
     c.setDash(4, 3)
@@ -407,7 +405,7 @@ def build():
     ]
     for x, low, high, op, close in candles:
         candle(c, x, base + low, base + high, base + op, base + close, 24)
-    c.setFillColor(Color(0.18, 0.54, 1, 0.18))
+    c.setFillColor(Color(1, 200 / 255, 58 / 255, 0.18))
     c.rect(287, base + 148, 94, 22, fill=1, stroke=0)
     c.setFillColor(BLUE)
     c.setFont("Helvetica-Bold", 9)

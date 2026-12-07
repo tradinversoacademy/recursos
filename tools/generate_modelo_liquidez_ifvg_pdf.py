@@ -15,19 +15,19 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "modelo-liquidez-ifvg-tradinverso.pdf"
-LOGO = ROOT / "assets" / "img" / "tradinverso-logo.png"
+from marca_pdf import LOGO_OSCURO as LOGO, TITULAR  # las dos páginas con logo son oscuras
 
 W, H = A4
-NAVY = HexColor("#061938")
-BLUE = HexColor("#2F86F6")
-SKY = HexColor("#E6F1FF")
-ICE = HexColor("#F5F9FF")
-INK = HexColor("#14233B")
-MUTED = HexColor("#5F7089")
-LINE = HexColor("#C9DCF5")
+NAVY = HexColor("#000000")
+BLUE = HexColor("#000000")
+SKY = HexColor("#FFF3D1")
+ICE = HexColor("#FAFAFA")
+INK = HexColor("#111111")
+MUTED = HexColor("#5C5C5C")
+LINE = HexColor("#E4E4E4")
 GREEN = HexColor("#2D9C71")
 RED = HexColor("#E45353")
-GOLD = HexColor("#F3B84A")
+GOLD = HexColor("#FFC83A")
 
 FONT_REG = "Helvetica"
 FONT_BOLD = "Helvetica-Bold"
@@ -44,10 +44,10 @@ def register_fonts():
         FONT_REG, FONT_BOLD = "TVRegular", "TVBold"
 
 
-def pstyle(size=11, color=INK, leading=None, align=TA_LEFT, bold=False):
+def pstyle(size=11, color=INK, leading=None, align=TA_LEFT, bold=False, font=None):
     return ParagraphStyle(
         "tv",
-        fontName=FONT_BOLD if bold else FONT_REG,
+        fontName=font or (FONT_BOLD if bold else FONT_REG),
         fontSize=size,
         leading=leading or size * 1.38,
         textColor=color,
@@ -59,8 +59,8 @@ def pstyle(size=11, color=INK, leading=None, align=TA_LEFT, bold=False):
 
 
 def paragraph(c, text, x, y_top, width, size=11, color=INK, leading=None,
-              align=TA_LEFT, bold=False):
-    p = Paragraph(text, pstyle(size, color, leading, align, bold))
+              align=TA_LEFT, bold=False, font=None):
+    p = Paragraph(text, pstyle(size, color, leading, align, bold, font))
     _, h = p.wrap(width, H)
     p.drawOn(c, x, y_top - h)
     return h
@@ -85,6 +85,7 @@ def add_logo(c, x, y, width):
     if LOGO.exists():
         img = ImageReader(str(LOGO))
         iw, ih = img.getSize()
+        c.setFillAlpha(1)  # el círculo de fondo deja la transparencia puesta
         c.drawImage(img, x, y, width=width, height=width * ih / iw,
                     preserveAspectRatio=True, mask="auto")
 
@@ -92,7 +93,7 @@ def add_logo(c, x, y, width):
 def page_base(c, number, section):
     c.setFillColor(ICE)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(BLUE)
+    c.setFillColor(GOLD)
     c.rect(0, 0, 7, H, fill=1, stroke=0)
     c.setStrokeColor(LINE)
     c.setLineWidth(0.7)
@@ -106,7 +107,7 @@ def page_base(c, number, section):
 def section_title(c, kicker, title, subtitle=None):
     label(c, kicker.upper(), 42, H - 63)
     y = H - 102
-    h = paragraph(c, title, 42, y, W - 84, 28, NAVY, 32, bold=True)
+    h = paragraph(c, title.upper(), 42, y, W - 84, 28, NAVY, 32, font=TITULAR)
     if subtitle:
         paragraph(c, subtitle, 42, y - h - 10, W - 84, 11.5, MUTED, 16)
 
@@ -131,7 +132,7 @@ def candles(c, x, y, w, h, values, gap=None, liquidity=None, target=None):
     def sy(v):
         return y + (v - low) / (high - low) * h
 
-    c.setStrokeColor(HexColor("#E2EAF5"))
+    c.setStrokeColor(HexColor("#EBEBEB"))
     c.setLineWidth(0.5)
     for i in range(5):
         gy = y + h * i / 4
@@ -190,30 +191,30 @@ def diagram_values(seed=5, count=18, start=100, drift=0.3):
 def draw_cover(c):
     c.setFillColor(NAVY)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(BLUE)
+    c.setFillColor(GOLD)
     c.rect(0, 0, 11, H, fill=1, stroke=0)
-    c.setFillColor(HexColor("#0B2B5F"))
+    c.setFillColor(HexColor("#141414"))
     c.circle(W + 25, H - 120, 185, fill=1, stroke=0)
-    c.setFillColor(Color(0.18, 0.52, 0.96, alpha=0.22))
+    c.setFillColor(Color(1, 200 / 255, 58 / 255, alpha=0.10))
     c.circle(W - 30, 80, 150, fill=1, stroke=0)
 
     add_logo(c, 48, H - 180, 105)
-    label(c, "GUÍA OPERATIVA", 48, H - 224, HexColor("#16386C"), white)
+    label(c, "GUÍA OPERATIVA", 48, H - 224, GOLD, NAVY)
     paragraph(c, "MODELO DE<br/>LIQUIDEZ E IFVG", 48, H - 285, W - 96,
-              37, white, 42, bold=True)
+              44, white, 48, font=TITULAR)
     paragraph(c,
               "Cómo leer el contexto, confirmar la intención y gestionar "
               "una idea antes de ejecutar.",
-              48, H - 405, W - 130, 15, HexColor("#C9D9F2"), 21)
+              48, H - 405, W - 130, 15, HexColor("#BDBDBD"), 21)
 
-    round_rect(c, 48, 104, W - 96, 122, 16, HexColor("#0D2B59"), HexColor("#214A81"), 1)
-    paragraph(c, "<b>Idea central</b>", 68, 205, W - 136, 10, BLUE, 14)
+    round_rect(c, 48, 104, W - 96, 122, 16, HexColor("#141414"), HexColor("#333333"), 1)
+    paragraph(c, "<b>Idea central</b>", 68, 205, W - 136, 10, GOLD, 14)
     paragraph(c,
               "Una señal aislada no crea una operación. La oportunidad nace "
               "cuando liquidez, desplazamiento, confirmación y riesgo cuentan "
               "la misma historia.",
               68, 180, W - 136, 13, white, 19)
-    c.setFillColor(HexColor("#AFC8EA"))
+    c.setFillColor(HexColor("#BDBDBD"))
     c.setFont(FONT_REG, 9)
     c.drawString(48, 52, "Material educativo · No constituye asesoramiento financiero")
     c.setFillColor(white)
@@ -341,14 +342,14 @@ def draw_validity(c):
         x += 176
     round_rect(c, 42, 170, W - 84, 150, 14, NAVY, NAVY)
     paragraph(c, "La pregunta que evita entradas impulsivas", 65, 292,
-              W - 130, 13, BLUE, 17, bold=True)
+              W - 130, 13, GOLD, 17, bold=True)
     paragraph(c,
               "Si el precio vuelve a cruzar mi invalidación, "
               "<b>¿qué parte concreta de mi análisis deja de ser cierta?</b>",
               65, 252, W - 130, 18, white, 25, align=TA_CENTER, bold=False)
     paragraph(c,
               "Si la respuesta es «ninguna», el stop está colocado por dinero, no por lógica.",
-              65, 190, W - 130, 9.5, HexColor("#C7D8EF"), 14, align=TA_CENTER)
+              65, 190, W - 130, 9.5, HexColor("#BDBDBD"), 14, align=TA_CENTER)
     c.showPage()
 
 
@@ -510,25 +511,25 @@ def draw_checklist(c):
 def draw_close(c):
     c.setFillColor(NAVY)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(BLUE)
+    c.setFillColor(GOLD)
     c.rect(0, 0, 8, H, fill=1, stroke=0)
     add_logo(c, 48, H - 176, 105)
-    label(c, "CONCLUSIÓN", 48, H - 218, HexColor("#16386C"), white)
+    label(c, "CONCLUSIÓN", 48, H - 218, GOLD, NAVY)
     paragraph(c, "LA VENTAJA ESTÁ<br/>EN EL PROCESO", 48, H - 278, W - 96,
-              34, white, 40, bold=True)
+              40, white, 46, font=TITULAR)
     paragraph(c,
               "La liquidez aporta contexto. El desplazamiento muestra intención. "
               "El IFVG ayuda a confirmar. La gestión convierte una lectura en una "
               "decisión controlada.",
-              48, H - 390, W - 112, 14, HexColor("#C9D9F2"), 21)
-    round_rect(c, 48, 260, W - 96, 125, 14, HexColor("#0D2B59"), HexColor("#214A81"))
+              48, H - 390, W - 112, 14, HexColor("#BDBDBD"), 21)
+    round_rect(c, 48, 260, W - 96, 125, 14, HexColor("#141414"), HexColor("#333333"))
     paragraph(c,
               "No necesitas operar cada movimiento. Necesitas reconocer cuándo "
               "tus condiciones están presentes y protegerte cuando no lo están.",
               70, 352, W - 140, 16, white, 23, align=TA_CENTER, bold=True)
     paragraph(c, "Practica · Registra · Revisa · Mejora", 48, 204, W - 96,
-              12, BLUE, 16, align=TA_CENTER, bold=True)
-    c.setFillColor(HexColor("#BFD1EB"))
+              12, GOLD, 16, align=TA_CENTER, bold=True)
+    c.setFillColor(HexColor("#BDBDBD"))
     c.setFont(FONT_REG, 8.5)
     c.drawString(48, 60, "Contenido educativo. El trading implica riesgo de pérdida.")
     c.setFillColor(white)

@@ -8,18 +8,18 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "mechas-velas.pdf"
-LOGO = ROOT / "assets" / "img" / "tradinverso-logo.png"
+from marca_pdf import GOLD, LOGO_CLARO as LOGO, LOGO_OSCURO, TITULAR
 W, H = A4
 
-NAVY = HexColor("#06245C")
-DARK = HexColor("#03173B")
-BLUE = HexColor("#2D89FF")
-SKY = HexColor("#5DB2FF")
-ICE = HexColor("#EAF4FF")
-INK = HexColor("#06152E")
-MUTED = HexColor("#566578")
-LINE = HexColor("#D9E6FB")
-PAPER = HexColor("#F7FAFF")
+NAVY = HexColor("#141414")
+DARK = HexColor("#000000")
+BLUE = HexColor("#000000")
+SKY = HexColor("#FFC83A")
+ICE = HexColor("#FFF3D1")
+INK = HexColor("#111111")
+MUTED = HexColor("#5C5C5C")
+LINE = HexColor("#E4E4E4")
+PAPER = HexColor("#F7F7F7")
 GREEN = HexColor("#0C8A6A")
 RED = HexColor("#D64A60")
 
@@ -53,13 +53,11 @@ def paragraph(c, text, x, y, width, size=9.5, leading=13, color=MUTED, font="Hel
 def page_base(c, label, page):
     c.setFillColor(white)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.drawImage(str(LOGO), 38, H - 76, width=46, height=46, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO), 38, H - 76, width=104, height=39, preserveAspectRatio=True, mask="auto")
     c.setFillColor(NAVY)
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(96, H - 49, "TRADINVERSO")
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 7.5)
-    c.drawString(96, H - 63, "TRADING CON DATA E IA")
     c.setFillColor(BLUE)
     c.setFont("Helvetica-Bold", 8)
     c.drawRightString(W - 38, H - 52, label.upper())
@@ -76,8 +74,10 @@ def page_title(c, kicker, title, subtitle):
     c.setFont("Helvetica-Bold", 8.5)
     c.drawString(38, H - 126, kicker.upper())
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 23)
-    c.drawString(38, H - 160, title)
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 162, title.upper())
+    c.setFillColor(GOLD)
+    c.rect(38, H - 172, 46, 4, fill=1, stroke=0)
     paragraph(c, subtitle, 38, H - 186, W - 76, size=10, leading=14)
 
 
@@ -212,16 +212,14 @@ def build():
     # Portada
     c.setFillColor(DARK)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(BLUE)
+    c.setFillColor(GOLD)
     c.rect(0, H - 18, W, 18, fill=1, stroke=0)
-    c.setFillColor(white)
-    c.roundRect(40, H - 118, 82, 82, 6, fill=1, stroke=0)
-    c.drawImage(str(LOGO), 49, H - 109, width=64, height=64, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO_OSCURO), 40, H - 112, width=172, height=64, preserveAspectRatio=True, mask="auto")
     c.setFillColor(SKY)
     c.setFont("Helvetica-Bold", 10)
     c.drawString(40, H - 170, "LECTURA DE VELAS - RECHAZO - CONFIRMACIÓN")
     c.setFillColor(white)
-    c.setFont("Helvetica-Bold", 30)
+    c.setFont(TITULAR, 38)
     c.drawString(40, H - 220, "CÓMO LEER LAS")
     c.drawString(40, H - 260, "MECHAS DE LAS VELAS")
     c.setFont("Helvetica-Bold", 19)
@@ -241,7 +239,7 @@ def build():
     for index, (number, label) in enumerate(labels):
         x = 40 + index * (box_w + 8)
         c.setFillColor(NAVY)
-        c.setStrokeColor(BLUE)
+        c.setStrokeColor(GOLD)
         c.roundRect(x, H - 470, box_w, 76, 5, fill=1, stroke=1)
         c.setFillColor(SKY)
         c.setFont("Helvetica-Bold", 8)
@@ -391,7 +389,7 @@ def build():
         ("LIQUIDEZ", "Máximos y mínimos de referencia", "El extremo del día anterior o de la sesión. Si el precio los barre y deja mecha, ha ido a por los stops y se ha dado la vuelta."),
         ("TU MODELO", "Zonas donde ya esperabas reacción", "El rango de apertura, el rango asiático, un FVG. La mecha te confirma que la reacción llegó."),
     ]
-    tones = [BLUE, HexColor("#1F6FD6"), NAVY]
+    tones = [BLUE, HexColor("#3A3A3A"), NAVY]
     y = H - 240
     for (tag, title, text), tone in zip(zones, tones):
         c.setFillColor(PAPER)

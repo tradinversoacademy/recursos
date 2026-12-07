@@ -7,18 +7,18 @@ from reportlab.pdfgen import canvas
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGO = ROOT / "assets" / "img" / "tradinverso-logo.png"
+from marca_pdf import GOLD, LOGO_CLARO as LOGO, LOGO_OSCURO, TITULAR
 W, H = A4
 
-NAVY = HexColor("#06245C")
-DARK = HexColor("#03173B")
-BLUE = HexColor("#2D89FF")
-SKY = HexColor("#5DB2FF")
-ICE = HexColor("#EAF4FF")
-INK = HexColor("#06152E")
-MUTED = HexColor("#566578")
-LINE = HexColor("#D9E6FB")
-PAPER = HexColor("#F5F9FF")
+NAVY = HexColor("#141414")
+DARK = HexColor("#000000")
+BLUE = HexColor("#000000")
+SKY = HexColor("#FFC83A")
+ICE = HexColor("#FFF3D1")
+INK = HexColor("#111111")
+MUTED = HexColor("#5C5C5C")
+LINE = HexColor("#E4E4E4")
+PAPER = HexColor("#F7F7F7")
 
 
 def wrap(text, font, size, max_width):
@@ -50,13 +50,11 @@ def paragraph(c, text, x, y, width, size=10.5, leading=15, color=MUTED, font="He
 def header(c, label, page):
     c.setFillColor(white)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.drawImage(str(LOGO), 38, H - 82, width=50, height=50, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO), 38, H - 76, width=104, height=39, preserveAspectRatio=True, mask="auto")
     c.setFillColor(NAVY)
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(101, H - 53, "TRADINVERSO")
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 8)
-    c.drawString(101, H - 67, "TRADING CON DATA E IA")
     c.setFillColor(BLUE)
     c.setFont("Helvetica-Bold", 8)
     c.drawRightString(W - 38, H - 57, label.upper())
@@ -74,8 +72,8 @@ def title_block(c, title, subtitle):
     c.setFont("Helvetica-Bold", 9)
     c.drawString(62, H - 151, "GUÍA OPERATIVA")
     c.setFillColor(white)
-    c.setFont("Helvetica-Bold", 30)
-    c.drawString(62, H - 193, title)
+    c.setFont(TITULAR, 34)
+    c.drawString(62, H - 195, title.upper())
     paragraph(c, subtitle, 62, H - 222, W - 124, size=11, leading=16, color=Color(1, 1, 1, 0.76))
 
 
@@ -154,8 +152,8 @@ def build_amd(path):
 
     header(c, "AMD + IFVG", 2)
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 25)
-    c.drawString(38, H - 138, "Desglose de la entrada")
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 138, "Desglose de la entrada".upper())
     paragraph(c, "Datos tomados del ejemplo explicado en el vídeo.", 38, H - 162, W - 76)
 
     facts_y = H - 215
@@ -229,8 +227,8 @@ def build_orb(path):
 
     header(c, "ORB NASDAQ", 2)
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 25)
-    c.drawString(38, H - 138, "Mapa rápido de la operación")
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 138, "Mapa rápido de la operación".upper())
     paragraph(c, "Repásalo antes de la apertura y descarta la entrada si faltan filtros.", 38, H - 162, W - 76)
 
     c.setFillColor(PAPER)
@@ -292,8 +290,8 @@ def build_data(path):
 
     header(c, "DATA TRADINVERSO", 2)
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 25)
-    c.drawString(38, H - 138, "De operar a aprender")
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 138, "De operar a aprender".upper())
     paragraph(c, "Un registro útil termina siempre en una decisión para la siguiente sesión.", 38, H - 162, W - 76)
 
     facts_y = H - 215
@@ -351,8 +349,8 @@ def build_ifvg(path):
 
     header(c, "INVERSE FVG", 2)
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 25)
-    c.drawString(38, H - 138, "Cómo lo usamos en TRADINVERSO")
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 138, "Cómo lo usamos en TRADINVERSO".upper())
     paragraph(c, "El IFVG confirma el giro. La entrada llega después, con contexto y riesgo definido.", 38, H - 162, W - 76)
 
     facts_y = H - 215
@@ -397,8 +395,8 @@ def build_ifvg(path):
 def mental_checklist(c, title, subtitle, phrase, items, page):
     header(c, "PROTOCOLO MENTAL", page)
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 25)
-    c.drawString(38, H - 138, title)
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 138, title.upper())
     paragraph(c, subtitle, 38, H - 164, W - 76, size=10.5, leading=15)
 
     c.setFillColor(DARK)
@@ -527,8 +525,8 @@ def build_asian_range(path):
 
     header(c, "RANGO ASIÁTICO", 2)
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 25)
-    c.drawString(38, H - 138, "Mapa rápido antes de ejecutar")
+    c.setFont(TITULAR, 27)
+    c.drawString(38, H - 138, "Mapa rápido antes de ejecutar".upper())
     paragraph(c, "El rango es una referencia. La entrada depende del contexto y de la confirmación.", 38, H - 164, W - 76)
 
     facts_y = H - 220

@@ -8,18 +8,18 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "guia-apertura-0000-nueva-york.pdf"
-LOGO = ROOT / "assets" / "img" / "tradinverso-logo.png"
+from marca_pdf import GOLD, LOGO_CLARO as LOGO, LOGO_OSCURO, TITULAR
 W, H = A4
 
-NAVY = HexColor("#06245C")
-DARK = HexColor("#03173B")
-BLUE = HexColor("#2D89FF")
-SKY = HexColor("#5DB2FF")
-ICE = HexColor("#EAF4FF")
-INK = HexColor("#06152E")
-MUTED = HexColor("#566578")
-LINE = HexColor("#D9E6FB")
-PAPER = HexColor("#F7FAFF")
+NAVY = HexColor("#141414")
+DARK = HexColor("#000000")
+BLUE = HexColor("#000000")
+SKY = HexColor("#FFC83A")
+ICE = HexColor("#FFF3D1")
+INK = HexColor("#111111")
+MUTED = HexColor("#5C5C5C")
+LINE = HexColor("#E4E4E4")
+PAPER = HexColor("#F7F7F7")
 GREEN = HexColor("#E8F7F0")
 RED = HexColor("#FFF0F0")
 
@@ -54,14 +54,12 @@ def page_base(c, label, page):
     c.setFillColor(white)
     c.rect(0, 0, W, H, fill=1, stroke=0)
     c.saveState()
-    c.drawImage(str(LOGO), 38, H - 76, width=46, height=46, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO), 38, H - 76, width=104, height=39, preserveAspectRatio=True, mask="auto")
     c.restoreState()
     c.setFillColor(NAVY)
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(96, H - 49, "TRADINVERSO")
     c.setFillColor(MUTED)
     c.setFont("Helvetica", 7.5)
-    c.drawString(96, H - 63, "TRADING CON DATA E IA")
     c.setFillColor(BLUE)
     c.setFont("Helvetica-Bold", 8)
     c.drawRightString(W - 38, H - 52, label.upper())
@@ -77,8 +75,8 @@ def section_title(c, kicker, title, y):
     c.setFont("Helvetica-Bold", 8.5)
     c.drawString(38, y, kicker.upper())
     c.setFillColor(INK)
-    c.setFont("Helvetica-Bold", 23)
-    c.drawString(38, y - 34, title)
+    c.setFont(TITULAR, 27)
+    c.drawString(38, y - 34, title.upper())
     return y - 62
 
 
@@ -121,18 +119,16 @@ def build():
     # Cover
     c.setFillColor(DARK)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(BLUE)
+    c.setFillColor(GOLD)
     c.rect(0, H - 18, W, 18, fill=1, stroke=0)
-    c.setFillColor(white)
-    c.roundRect(40, H - 118, 82, 82, 6, fill=1, stroke=0)
     c.saveState()
-    c.drawImage(str(LOGO), 49, H - 109, width=64, height=64, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO_OSCURO), 40, H - 112, width=172, height=64, preserveAspectRatio=True, mask="auto")
     c.restoreState()
     c.setFillColor(SKY)
     c.setFont("Helvetica-Bold", 10)
     c.drawString(40, H - 172, "MODELO TEMPORAL - SESIÓN DE LONDRES")
     c.setFillColor(white)
-    c.setFont("Helvetica-Bold", 31)
+    c.setFont(TITULAR, 38)
     c.drawString(40, H - 222, "APERTURA 00:00")
     c.drawString(40, H - 262, "DE NUEVA YORK")
     paragraph(
@@ -150,7 +146,7 @@ def build():
     for index, (number, label) in enumerate(labels):
         x = 40 + index * (box_w + 8)
         c.setFillColor(NAVY)
-        c.setStrokeColor(BLUE)
+        c.setStrokeColor(GOLD)
         c.roundRect(x, H - 455, box_w, 76, 5, fill=1, stroke=1)
         c.setFillColor(SKY)
         c.setFont("Helvetica-Bold", 8)

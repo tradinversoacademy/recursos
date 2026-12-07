@@ -6,6 +6,7 @@ from reportlab.lib.colors import Color, white
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
+from marca_pdf import GOLD, LOGO_OSCURO, TITULAR
 from generate_tipos_fvg_pdf import (
     BLUE, DARK, GREEN, ICE, INK, LINE, LOGO, MUTED, NAVY, PAPER, RED, SKY,
     checklist_row, page_base, page_title, paragraph,
@@ -137,16 +138,14 @@ def build():
     # Portada
     c.setFillColor(DARK)
     c.rect(0, 0, W, H, fill=1, stroke=0)
-    c.setFillColor(BLUE)
+    c.setFillColor(GOLD)
     c.rect(0, H - 18, W, 18, fill=1, stroke=0)
-    c.setFillColor(white)
-    c.roundRect(40, H - 118, 82, 82, 6, fill=1, stroke=0)
-    c.drawImage(str(LOGO), 49, H - 109, width=64, height=64, preserveAspectRatio=True, mask="auto")
+    c.drawImage(str(LOGO_OSCURO), 40, H - 112, width=172, height=64, preserveAspectRatio=True, mask="auto")
     c.setFillColor(SKY)
     c.setFont("Helvetica-Bold", 10)
     c.drawString(40, H - 170, "APERTURA DE NUEVA YORK - MANIPULACIÓN - GIRO")
     c.setFillColor(white)
-    c.setFont("Helvetica-Bold", 30)
+    c.setFont(TITULAR, 38)
     c.drawString(40, H - 220, "EL JUDAS SWING")
     c.drawString(40, H - 260, "DE LAS 9:30")
     c.setFont("Helvetica-Bold", 19)
@@ -161,7 +160,7 @@ def build():
     for indice, (numero, etiqueta) in enumerate(etiquetas):
         bx = 40 + indice * (box_w + 8)
         c.setFillColor(NAVY)
-        c.setStrokeColor(BLUE)
+        c.setStrokeColor(GOLD)
         c.roundRect(bx, H - 470, box_w, 76, 5, fill=1, stroke=1)
         c.setFillColor(SKY)
         c.setFont("Helvetica-Bold", 8)

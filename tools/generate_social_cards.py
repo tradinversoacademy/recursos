@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets" / "img" / "social"
-LOGO = ROOT / "assets" / "img" / "marca" / "logo_2lineas_negro.png"
+LOGO = ROOT / "assets" / "img" / "marca" / "logo_2lineas_negro_sinlema.png"
 FONTS = ROOT / "tools" / "fonts"
 
 W, H = 1200, 630

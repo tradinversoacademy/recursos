@@ -46,7 +46,7 @@ def footer_overlay(width: float, height: float) -> tuple[PdfReader, tuple[float,
         stroke=0,
         fill=1,
     )
-    pdf.setFillColor(HexColor("#08295C"))
+    pdf.setFillColor(HexColor("#000000"))
     pdf.setFont(font_name, font_size)
     pdf.drawCentredString(center_x, text_y, LABEL)
     pdf.save()
