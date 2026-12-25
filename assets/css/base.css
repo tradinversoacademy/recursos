@@ -3009,70 +3009,68 @@ body.has-success-modal {
   line-height: 1.55;
 }
 
-/* Portadas de las dos operativas destacadas. */
-.orb-cover {
+/* Portadas de las dos operativas destacadas: el modelo dibujado con velas. */
+.orb-cover,
+.asia-cover {
   background: linear-gradient(145deg, #000000, #1f1f1f);
 }
 
-.orb-mini-range {
-  position: relative;
+.featured-library-grid .orb-cover > strong,
+.featured-library-grid .asia-cover > strong {
+  max-width: none;
+  font-size: 18px;
+}
+
+.cover-chart {
+  display: block;
+  flex: 1 1 0;
   width: 100%;
-  height: 104px;
-  border-top: 2px solid rgba(255, 255, 255, 0.7);
-  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
-  background: rgba(255, 200, 58, 0.14);
+  min-height: 0;
+  margin: 10px 0 8px;
 }
 
-.orb-mini-range span {
-  position: absolute;
-  left: 12%;
-  top: 20px;
-  width: 42%;
-  height: 60px;
-  border: 2px solid var(--sky);
+.cover-chart .zone {
+  fill: rgba(255, 255, 255, 0.1);
 }
 
-.orb-mini-range i {
-  position: absolute;
-  left: 54%;
-  top: 44px;
-  width: 38%;
-  border-top: 6px solid var(--sky);
-  transform: rotate(-24deg);
+.cover-chart .gap {
+  fill: rgba(255, 200, 58, 0.26);
 }
 
-.asia-cover {
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.96)),
-    linear-gradient(135deg, #ffc83a, #000000);
+.cover-chart .level {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-dasharray: 3 3;
 }
 
-.asia-range-mark {
-  position: relative;
-  width: 100%;
-  height: 104px;
-  border-top: 2px solid rgba(255, 200, 58, 0.8);
-  border-bottom: 2px solid rgba(255, 200, 58, 0.8);
-  background: rgba(255, 200, 58, 0.1);
+.cover-chart .up {
+  fill: var(--gold);
+  stroke: var(--gold);
 }
 
-.asia-range-mark span {
-  position: absolute;
-  left: 18%;
-  top: -14px;
-  width: 34%;
-  height: 22px;
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  border-bottom: 0;
+.cover-chart .down {
+  fill: #8c8c8c;
+  stroke: #8c8c8c;
 }
 
-.asia-range-mark i {
-  position: absolute;
-  left: 58%;
-  top: 24px;
-  width: 34%;
-  border-top: 6px solid var(--sky);
-  transform: rotate(18deg);
+.cover-chart .ring {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+}
+
+.cover-chart .mark {
+  fill: var(--gold);
+}
+
+.cover-chart text {
+  fill: rgba(255, 255, 255, 0.8);
+  font-size: 9.5px;
+  font-weight: 800;
+}
+
+.cover-chart text.gold {
+  fill: var(--gold);
 }
 
 /* Portada de las 3 estrategias: el win-rate de cada una. */
@@ -3173,8 +3171,7 @@ body.has-success-modal {
 /* Los adornos de las portadas sobran cuando la tarjeta es pequeña. */
 .is-locked .system-mark,
 .is-locked .c3-mark,
-.is-locked .orb-mini-range,
-.is-locked .asia-range-mark,
+.is-locked .cover-chart,
 .is-locked .strategies-mark,
 .is-locked .program-stack,
 .is-locked .featured-library-grid .library-card-featured .resource-meta {
